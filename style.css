@@ -1,0 +1,231 @@
+:root {
+  --primary: #6c63ff;
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --text-color: #1e293b;
+  --border-color: #e2e8f0;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Navbar */
+.navbar {
+  background: var(--card-bg);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  padding: 15px 0;
+}
+.navbar-brand {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem;
+  color: var(--primary) !important;
+  letter-spacing: 1px;
+}
+.nav-link {
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+/* Header */
+.content-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  text-align: center;
+  letter-spacing: 3px;
+  margin: 0 auto;
+  position: relative;
+  display: table;
+  padding: 0 40px;
+  text-transform: uppercase;
+  color: var(--text-color);
+}
+h1::before {
+  content: "✨";
+  font-size: 2rem;
+  position: absolute;
+  left: -10px;
+  top: -15px;    
+}
+h1::after {
+  content: "✦";
+  font-size: 1.8rem;
+  color: #fe2c55;
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  text-shadow: 0 0 12px rgba(254, 44, 85, 0.4);
+}
+
+/* Sticky Input */
+.sticky-controls {
+  position: sticky;
+  top: 80px;
+  z-index: 1000;
+  background: var(--bg-color);
+  padding: 20px 0;
+  box-shadow: 0 10px 15px -10px rgba(0,0,0,0.05);
+  margin-bottom: 20px;
+}
+#nameInput {
+  max-width: 600px;
+  margin: 0 auto;
+  border-radius: 50px;
+  padding: 15px 25px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: 2px solid var(--border-color);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  text-align: center;
+}
+#nameInput:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(108, 99, 255, 0.1);
+  outline: none;
+}
+
+/* Results Grid */
+.styles {
+  padding-bottom: 50px;
+}
+.card-custom {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px 15px;
+  text-align: center;
+  transition: all 0.2s ease;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 70px;
+  padding-right: 40px; /* Space for the copy button */
+}
+.card-custom:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+  box-shadow: 0 8px 25px rgba(108, 99, 255, 0.15);
+}
+.card-custom.copied {
+  background-color: #f0fdf4;
+  border-color: #22c55e;
+}
+.output-text {
+  font-size: 1.2rem;
+  color: var(--text-color);
+  word-break: break-all;
+}
+
+/* Likes badge */
+.likes {
+  position: absolute;
+  top: 5px;
+  right: 10px;
+  font-size: 0.75rem;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  z-index: 10;
+}
+.likes::before {
+  content: "♥";
+  color: #cbd5e1;
+}
+
+/* Copy button */
+.copy-btn {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  font-size: 1.1rem;
+  padding: 5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 5;
+  border-radius: 5px;
+}
+.copy-btn:hover {
+  color: var(--primary);
+  background: rgba(108, 99, 255, 0.1);
+}
+
+/* Premium Packages */
+.premium-card {
+  border: 2px solid var(--border-color);
+  border-radius: 20px;
+  transition: all 0.3s ease;
+  background: var(--card-bg);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+}
+.premium-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(108, 99, 255, 0.15);
+  border-color: var(--primary);
+}
+.vip-card {
+  border-color: #ffc107;
+  position: relative;
+  background: linear-gradient(145deg, #ffffff, #fffdf2);
+}
+.vip-card:hover {
+  box-shadow: 0 15px 30px rgba(255, 193, 7, 0.2);
+  border-color: #ffc107;
+}
+.price {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 1px;
+  font-size: 3rem;
+}
+
+/* Modern Back Button */
+.btn-modern-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  background: var(--card-bg);
+  color: var(--text-color);
+  border-radius: 50px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid var(--border-color);
+}
+.btn-modern-back:hover {
+  transform: translateX(-5px);
+  box-shadow: 0 8px 25px rgba(108, 99, 255, 0.2);
+  border-color: rgba(108, 99, 255, 0.3);
+  color: var(--primary);
+}
+.btn-modern-back i {
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+}
+.btn-modern-back:hover i {
+  transform: translateX(-4px);
+}
+
+/* Stylish Logo Text */
+.logo-text {
+  background: linear-gradient(45deg, var(--primary), #ff6b6b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}

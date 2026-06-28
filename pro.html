@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TheNameLoom PRO - Stylish Name Generator</title>
+  <meta name="description" content="Generate stylish names." />
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="light">
+  
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container-fluid px-lg-5">
+      <a class="navbar-brand" href="/">
+        <span class="logo-text">TheNameLoom</span>
+      </a>
+      <div class="d-flex align-items-center d-lg-none">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+          <i class="bi bi-list fs-2 text-primary"></i>
+        </button>
+      </div>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Contact Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="content-container pt-4">
+    <a href="index.html" class="btn-modern-back mb-4"><i class="bi bi-arrow-left"></i> Back to Home</a>
+    <div class="text-center pb-4">
+      <h1 class="display-5 fw-bold mb-3 text-primary">PRO <span class="logo-text">TheNameLoom</span></h1>
+      <p class="lead text-secondary mx-auto" style="max-width: 700px;">
+        Enjoy exclusive Pro templates, perfect for gaming handles, bios, and social media captions.
+      </p>
+    </div>
+
+    <div class="sticky-controls">
+      <input type="text" id="nameInput" class="form-control" placeholder="Enter your name to stylize..." value="" autocomplete="off" spellcheck="false" />
+    </div>
+
+    <div id="mainContent" class="styles">
+      <div class="font-section" id="sec-main">
+        <div class="row g-3" id="grid-main">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Premium Packages Section -->
+  <div class="container py-5" id="premium">
+    <div class="text-center mb-5">
+      <h2 class="display-6 fw-bold">Premium Packages</h2>
+      <p class="text-secondary">Unlock exclusive styles, premium badges, and an ad-free experience.</p>
+    </div>
+    <div class="row g-4 justify-content-center mt-3">
+      <!-- Pro Package -->
+      <div class="col-md-5 col-lg-4">
+        <div class="card premium-card h-100">
+          <div class="card-body text-center p-4 d-flex flex-column">
+            <h4 class="card-title text-primary fw-bold">PRO</h4>
+            <h2 class="price my-3">$4.99<small class="text-muted fs-6"> /mo</small></h2>
+            <ul class="list-unstyled text-start mt-4 mb-4 flex-grow-1">
+              <li class="mb-3"><i class="bi bi-check-circle-fill text-success me-2"></i> 50+ Premium Fonts</li>
+              <li class="mb-3"><i class="bi bi-check-circle-fill text-success me-2"></i> Ad-free experience</li>
+              <li class="mb-3"><i class="bi bi-check-circle-fill text-success me-2"></i> Custom stylish symbols</li>
+            </ul>
+            <button class="btn btn-outline-primary w-100 rounded-pill fw-semibold mt-auto py-2">Get Pro</button>
+          </div>
+        </div>
+      </div>
+      <!-- VIP Package -->
+      <div class="col-md-5 col-lg-4">
+        <div class="card premium-card vip-card h-100">
+          <div class="badge bg-warning text-dark position-absolute top-0 start-50 translate-middle rounded-pill px-3 py-2 border border-white fw-bold shadow-sm">Most Popular</div>
+          <div class="card-body text-center p-4 d-flex flex-column">
+            <h4 class="card-title text-warning fw-bold">VIP</h4>
+            <h2 class="price my-3">$9.99<small class="text-muted fs-6"> /mo</small></h2>
+            <ul class="list-unstyled text-start mt-4 mb-4 flex-grow-1">
+              <li class="mb-3"><i class="bi bi-check-circle-fill text-warning me-2"></i> All Pro Features</li>
+              <li class="mb-3"><i class="bi bi-check-circle-fill text-warning me-2"></i> Exclusive VIP Badges</li>
+              <li class="mb-3"><i class="bi bi-check-circle-fill text-warning me-2"></i> Priority Support</li>
+              <li class="mb-3"><i class="bi bi-check-circle-fill text-warning me-2"></i> Animated Nicknames</li>
+            </ul>
+            <button class="btn btn-warning text-dark w-100 rounded-pill fw-bold mt-auto py-2 shadow-sm">Start 2-Day Free Trial</button>
+            <p class="text-muted small mt-2 mb-0">Then $9.99/mo, cancel anytime.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification for Copy -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+    <div id="copyToast" class="toast align-items-center text-white bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body">
+          Copied to clipboard!
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-top pt-5 pb-4 mt-5">
+    <div class="container px-lg-5">
+      <div class="row text-start text-md-start">
+        <div class="col-md-4 mb-4">
+          <h4 class="fw-bold mb-3"><span class="logo-text">TheNameLoom</span></h4>
+          <p class="text-secondary small">
+            The #1 tool for creating fancy text and cool symbols for nicknames and social media bios. Safe, fast, and free to use.
+          </p>
+          <div class="d-flex flex-wrap gap-3 mt-3">
+            <a href="index.html" class="text-decoration-none text-secondary small">Home</a>
+            <a href="#" class="text-decoration-none text-secondary small">About Us</a>
+            <a href="#" class="text-decoration-none text-secondary small">Contact Us</a>
+            <a href="#" class="text-decoration-none text-secondary small">Privacy Policy</a>
+          </div>
+        </div>
+        <div class="col-md-2 mb-4 mx-auto">
+          <h6 class="fw-bold mb-3">Gaming</h6>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="index.html" class="text-decoration-none text-secondary small">Free Fire</a></li>
+            <li class="mb-2"><a href="index.html" class="text-decoration-none text-secondary small">PUBG Mobile</a></li>
+            <li class="mb-2"><a href="index.html" class="text-decoration-none text-secondary small">Roblox</a></li>
+          </ul>
+        </div>
+        <div class="col-md-2 mb-4 mx-auto">
+          <h6 class="fw-bold mb-3">Social</h6>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="https://instagram.com/" target="_blank" rel="noopener" class="text-decoration-none text-secondary small">Instagram</a></li>
+            <li class="mb-2"><a href="https://tiktok.com/" target="_blank" rel="noopener" class="text-decoration-none text-secondary small">TikTok</a></li>
+            <li class="mb-2"><a href="https://facebook.com/" target="_blank" rel="noopener" class="text-decoration-none text-secondary small">Facebook</a></li>
+            <li class="mb-2"><a href="https://youtube.com/" target="_blank" rel="noopener" class="text-decoration-none text-secondary small">YouTube</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3 mb-4 mx-auto text-md-end">
+          <h6 class="fw-bold mb-3">Connect With Us</h6>
+          <div class="d-flex justify-content-md-end gap-3">
+            <a href="https://facebook.com/" target="_blank" rel="noopener" class="text-secondary fs-5"><i class="bi bi-facebook"></i></a>
+            <a href="https://youtube.com/" target="_blank" rel="noopener" class="text-secondary fs-5"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr class="mt-2 mb-4">
+      <div class="text-start">
+        <p class="text-secondary small mb-0">&copy; 2026 TheNameLoom. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="pro.js"></script>
+</body>
+</html>
